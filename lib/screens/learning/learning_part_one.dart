@@ -1,6 +1,8 @@
+// File: learning_part_one.dart
+
 import 'package:flutter/material.dart';
-import 'package:quiz_app/common/colors.dart';
 import 'package:quiz_app/common/learning_text.dart';
+import 'package:quiz_app/widgets/learning_header_card.dart'; // Impor widget header baru
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class LearningPartOne extends StatefulWidget {
@@ -36,87 +38,51 @@ class _LearningPartOneState extends State<LearningPartOne> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          body: SingleChildScrollView(
-        controller: ScrollController(),
-        scrollDirection: Axis.vertical,
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Container(
-                height: 60,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                    color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    CircleAvatar(
-                      backgroundColor: primaryColors.withOpacity(0.2),
-                      child: Icon(
-                        Icons.flutter_dash,
-                        color: primaryColors,
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                // REFACTOR: Gunakan widget header yang sudah dibuat
+                const LearningHeaderCard(title: firstMaterial),
+                const SizedBox(height: 10),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10)),
+                  child: const Column(
+                    children: [
+                      Text(
+                        paragraphOne,
+                        textAlign: TextAlign.justify,
                       ),
-                    ),
-                    const SizedBox(width: 16),
-                    const Expanded(
-                      child: Text(
-                        firstMaterial,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
-                        style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.brown),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                    color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                child: Column(
-                  children: [
-                    const Text(
-                      paragraphOne,
-                      textAlign: TextAlign.justify,
-                    ),
-                    const SizedBox(height: 10),
-                    const Text(
-                      paragraphTwo,
-                      textAlign: TextAlign.justify,
-                    ),
-                    const SizedBox(height: 10),
-                    Image.asset("assets/images/one.jpg")
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Center(
-                  child: YoutubePlayer(
-                    controller: _controller,
-                    showVideoProgressIndicator: true,
+                    ],
                   ),
                 ),
-              )
-            ],
+                const SizedBox(height: 10),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Center(
+                    child: YoutubePlayer(
+                      controller: _controller,
+                      showVideoProgressIndicator: true,
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
-      )),
+      ),
     );
   }
 }

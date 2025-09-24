@@ -11,9 +11,6 @@ const String sevenMaterial = "Tujuan Pembelajaran";
 const String paragraphOne = """
 Sistem pencernaan merupakan sekumpulan jaringan organ yang berfungsi mencerna dan mengolah makanan untuk memenuhi kebutuhan nutrisi tubuh. Sistem pencernaan ini berupa saluran yang memanjang mulai dari mulut hingga anus.""";
 
-const String paragraphTwo = """
-Dalam menjalankan fungsinya, sistem pencernaan akan dikendalikan oleh sistem saraf, aliran darah, serta berbagai macam hormon di dalam tubuh. Bagian tubuh ini juga dibantu oleh enzim untuk mengoptimalkan proses penguraian makanan menjadi molekul yang lebih kecil.""";
-
 // Learning Part Two
 const String mulutText = """
 Mulut adalah bagian awal dari anatomi sistem pencernaan manusia yang berfungsi untuk menghaluskan makanan agar lebih mudah dicerna oleh organ pencernaan lainnya. Di dalam mulut, proses pengolahan makanan juga dibantu oleh air liur yang mengandung enzim amilase untuk memecah karbohidrat menjadi glukosa.""";
@@ -47,20 +44,10 @@ const String paragraphThree = """
 Sejumlah kondisi medis yang kerap mengganggu fungsi sistem pencernaan adalah sebagai berikut:""";
 
 const String diareText = """
-Diare, yaitu Diare sering disebut mencret. Gangguan ini termasuk penyakit ringan, tetapi dapat membahayakan. Diare yang terus-menerus menyebabkan seseorang kehilangan cairan tubuh, sehingga penderita menjadi lemas. Pada beberapa kasus, diare dapat menyebabkan penderitanya meninggal dunia. Diare terjadi jika penderita mengalami buang air besar encer lebih dari 4 kali sehari.Sembelit, yaitu kondisi yang ditandai dengan susah atau jarang buang air besar.
-
-Faktor-faktor yang menyebabkan diare, meliputi:
-
-1) Kebersian makanan dari kuman, 
-2) Alergi terhadap makanan, 
-3) Terlalu banyak konsumsi makanan yang pedas dan asam.
-4) Diare disebabkan oleh infeksi virus.""";
+Diare, yaitu Diare sering disebut mencret. Gangguan ini termasuk penyakit ringan, tetapi dapat membahayakan. Diare yang terus-menerus menyebabkan seseorang kehilangan cairan tubuh, sehingga penderita menjadi lemas.""";
 
 const String maagText = """
-Maag merupakan penyakit yang mengganggu lambung dan usus dua belas jari. Maag diawal dengan gejala-gejala sebagai berikut:
-
-1)	Perut terasa perih dan mulas bila terlambat makan.
-2)	Pada saat makan perut terasa sakit, kadang terasa mual, bahkan muntah.Gangguan maag disebabkan karena adanya produksi asam klorida yang berlebih di lambung.""";
+Maag merupakan penyakit yang mengganggu lambung dan usus dua belas jari.""";
 
 const String radangUsusBuntuText = """
 Radang usus buntu disebabkan karena penumpukan kotoran di usus buntu. Geiala yang timbul meliputi, perut bagian kanan bawah terasa sangat nyeri, perut terasa mual disertai muntah, kadang mencret, dan tubuh demam. Apabila radang sudah parah, maka harus dilakukan operasi.""";
@@ -68,9 +55,9 @@ Radang usus buntu disebabkan karena penumpukan kotoran di usus buntu. Geiala yan
 const String tifusText = """
 Tifus merupakan penyakit peradangan pada usus. Gejala yang dialami antara lain:
 
-1)	Tubuh menggigil, lemah, disertai mual.
-2)	Penderita mengigau akibat demam tinggi.
-3)	Punggung terasa sakit, kadang disertai mencret atau sulit buang air besar.Makanan yang diberikan hendaknya yang halus agar lebih mudah dicerna.""";
+1) Tubuh menggigil, lemah, disertai mual.
+2) Penderita mengigau akibat demam tinggi.
+3) Punggung terasa sakit, kadang disertai mencret atau sulit buang air besar.Makanan yang diberikan hendaknya yang halus agar lebih mudah dicerna.""";
 
 const String inflammatoryText = """
 Inflammatory bowel disease (IBD), yaitu peradangan kronis yang terjadi pada saluran pencernaan usus besar.""";
@@ -86,60 +73,6 @@ a)	makan makanan bergizi dan tidak berlebihan,
 b)	membiasakan pola makan yang teratur, 
 c)	makan dengan cara dikunyah sampai halus, 
 d)	menjaga kebersihan makanan dan peralatan makan.
-""";
-
-const String paragraphFourThird = """
-Makanan yang kamu makan harus mengandung cukup gizi. Makanan yang bergizi adalah makanan yang mengandung karbohidrat, lemak, protein, vitamin, mineral, dan air.""";
-
-const String paragraphFourFourth = """
-Berdasarkan fungsinya, kandungan gizi makanan dibedakan menjadi 3 golongan, yaitu sebagai berikut:
-
-a)	kabohidrat dan lemak sebagai sumber tenaga
-b)	protein dan mineral sebagai zat pembangun
-c)	vitamin dan air sebagai zat pengatur
-""";
-
-const String paragraphFourFive = """
-Kabohidrat dan lemak sebagai sumber tenaga
-
-Karbohidrat adalah zat makanan yang mengandung tepung dan berasal dari tumbuhan. Sedangkan, lemak berasal dari hewan dan tumbuhan.
-
-1)	Makanan yang mengandung karbohidrat antara lain nasi, kentang, ubi, sagu, gula, pasir, dan roti.
-2)	Makanan yang mengandung lemak, misalnya minyak goreng, margarin, susu, dan kelapadalam jumlah besar bagi tubuh. Ikan, daging, keju, kacang tanah, dan polong-polongan merupakan makanan yang mengandung protein.
-""";
-
-const String paragraphFourSix = """
-Protein dan mineral sebagai zat pembangun
-
-Protein adalah zat makanan pembangun utama sel-sel tubuh yang rusak.Mineral adalah zat makanan yang mengatur dan membantu pembentukan tulang dan gigi. Makanan yang mengandung protein contohnya tahu, tempe, telur, ikan, dan susu. Sedangkan makanan yang mengandung mineral misalnya bayam, ikan laut, dan garam.
-""";
-
-const String paragraphFourSeven = """
-Vitamin dan air sebagai zat pengatur
-
-Air berguna untuk melarutkan zat-zat makanan. Air mampu melancarkan pencernaan makanan dan mengatur suhu tubuh. Vitamin menjaga tubuh agar tetap sehat dan mencegah timbulnya penyakit. Kekurangan vitamin menyebabkan seseorang mudah terserang penyakit.
-""";
-
-const String paragraphFourEight = """
-Jenis dan manfaat vitamin bagi tubuh meliputi:
-
-1)	Vitamin A
-Terdapat pada wortel, pepaya, tomat, sayur-sayuran segar dan ikan. Kekurangan vitamin A menyebabkan penyakit mata atau rabun ayam.
-
-2)	Vitamin B
-Terdapat pada beras, telur, kacang-kacangan, ubi kayu, susu.Kekurangan vitamin B menyebabkan penyakit beri-beri.
-
-3)	Vitamin C
-Terdapat pada jeruk, mangga, tomat, belimbing, dan sayur-sayuran. Kekurangan vitamin C menyebabkan penyakit sariawan atau gusi berdarah.
-
-4)	Vitamin D
-Terdapat pada minyak ikan, kuning telur, mentega, susu dan berbagaijenis ikan.Kekurangan vitamin D menyebabkan penyakit tulang bengkak. Tulang dapat berbentuk X atau O
-
-5)	Vitamin E
-Terdapat pada minyak nabati, susu, dan kecambah Kekurangan vitamin E dapat menyebabkan kulit kusam dan rambut rontok.
-
-6)	Vitamin K
-Terdapat pada sayur-sayuran hiau, hati, kacang-kacangan, daging sapi dan daging ayam.Kekurangan vitamin K dapat menyebabkan darah sukar membeku. Hal ini disebabkan karena vitamin K berperan dalam proses pembekuan darah.
 """;
 
 // Learning Part Five
@@ -165,16 +98,14 @@ Peserta didik melakukan simulasi dengan menggunakan gambar/bagan/alat/media sede
 
 // Learning Achievement
 const String learningObjectives = """
-1.	Setelah menyimak video serta menggunakan media pembelajaran aplikasi android dalam bentuk quizizz untuk lebih menggali pemahaman  peserta didik, peserta didik dapat mensimulasikan urutan sistem pencernaan manusia dengan benar. (TPACK) (C2)
+1.	Mensimulasikan urutan sistem pencernaan manusia dengan benar (P4)
 
-2.	Melalui penugasan peserta didik dapat membuat bagan sistem pencernaan manusia dengan baik. (P2) (TPACK)
+2.	Membuat bagan sistem pencernaan manusia dengan baik(P2)
 
-3.	Setelah membuat bagan sistem pencernaan manusia, peserta didik dapat merinci  fungsi masing-masing organ pencernaan manusia dengan benar. (C4)
+3.	Peserta didik dapat merinci fungsi masing-masing organ pencernaan manusia dengan benar (C4)
 
-4.	Dengan berdiskusi (variasi), peserta didik dapat bergotong-royong menyumbang (kompetensi) ide membuat bagan sistem pencernaan manusia (konten) dengan baik. (A3) (Bergotong-royong/PPP)
+4.	Memahami gangguan sistem pencernaan yang ada pada sistem pencernaan manusia (C2)
 
-5.	Setelah menonton video tetang nutrisi bahan makanan (variasi), peserta didik dapat memilih (kompetensi) kandungan nutrisi untuk memenuhi pola makan dan minum yang baik (konten) dengan benar. (C4) (TPACK)
+5.	Memahami dan memilih kandungan nutrisi yang ada dalam makanan dan minuman(C2)/(C4)
 
-6.	Setelah mengetahui nutrisi untuk memenuhi pola makan dan minum yang baik (variasi), peserta didik dapat membuat (kompetensi) menu sesuai pola makan dan minum yang baik (konten) dengan benar. (P2)
-
-7.	Melalui kegiatan diskusi (variasi), peserta didik dapat bergotong-royong menyumbang (kompetensi) ide membuat menu makan dan minum yang baik (konten) dengan percaya diri. (A3) (Bergotong-royong/PPP)""";
+6.	Membuat pola makanan dan minuman yang baik dengan benar(P3)""";

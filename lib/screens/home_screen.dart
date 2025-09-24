@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:quiz_app/screens/quiz/quiz_screen.dart';
+import 'package:quiz_app/screens/quiz/quiz_menu_screen.dart';
 
 import '../common/colors.dart';
 import 'goals/learning_achievement.dart';
@@ -181,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) {
-                                return const QuizScreen();
+                                return const QuizMenuScreen();
                               },
                             ),
                           );

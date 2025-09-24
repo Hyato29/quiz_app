@@ -1,7 +1,9 @@
+// File: learning_part_two.dart
+
 import 'package:flutter/material.dart';
-import 'package:quiz_app/common/colors.dart';
 import 'package:quiz_app/common/learning_text.dart';
 import 'package:quiz_app/widgets/learning_detail.dart';
+import 'package:quiz_app/widgets/learning_header_card.dart'; // Impor widget header baru
 
 class LearningPartTwo extends StatefulWidget {
   const LearningPartTwo({super.key});
@@ -51,51 +53,20 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Container(
-          decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF6C63FF), Color(0xFF3F3D9D)])),
-          child: SafeArea(
-              child: Padding(
+      body: Container(
+        decoration: const BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF6C63FF), Color(0xFF3F3D9D)])),
+        child: SafeArea(
+          child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 60,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(10)),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      CircleAvatar(
-                        backgroundColor: primaryColors.withOpacity(0.2),
-                        child: Icon(
-                          Icons.flutter_dash,
-                          color: primaryColors,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      const Expanded(
-                        child: Text(
-                          secondMaterial,
-                          softWrap: true,
-                          overflow: TextOverflow.visible,
-                          style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.brown),
-                        ),
-                      )
-                    ],
-                  ),
-                ),
+                // REFACTOR: Gunakan widget header yang sudah dibuat
+                const LearningHeaderCard(title: secondMaterial),
                 const SizedBox(height: 20),
                 Text(
                   "Pilih Bagian dan Fungsi Sistem Pencernaan Manusia untuk Detailnya",
@@ -121,6 +92,8 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Mulut",
                             content: mulutText,
+                            videoUrl:
+                                "https://youtu.be/OMAQQmkjQrY?si=fQ9qvcg6nesszRU9",
                           );
                         }));
                       },
@@ -136,6 +109,8 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Kerongkongan",
                             content: kerongkonganText,
+                            videoUrl:
+                                "https://youtu.be/DadlqO60qrk?si=V54LrXBTvnh3toVu",
                           );
                         }));
                       },
@@ -151,6 +126,8 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Lambung",
                             content: lambungText,
+                            videoUrl:
+                                "https://youtu.be/cDjqfaDLkkI?si=FD55nztVvInCVEVN",
                           );
                         }));
                       },
@@ -166,6 +143,8 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Usus Halus",
                             content: ususHalusText,
+                            videoUrl:
+                                "https://youtu.be/Fnk9cBUXJhw?si=NXpV5SRI7ru6uT--",
                           );
                         }));
                       },
@@ -181,6 +160,7 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Pangkreas",
                             content: pangkreasText,
+                            videoUrl: "",
                           );
                         }));
                       },
@@ -196,6 +176,7 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Hati",
                             content: hatiText,
+                            videoUrl: "",
                           );
                         }));
                       },
@@ -211,6 +192,7 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Kantong Empedu",
                             content: kantongEmpeduText,
+                            videoUrl: "",
                           );
                         }));
                       },
@@ -226,6 +208,8 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Usus Besar",
                             content: ususBesarText,
+                            videoUrl:
+                                "https://youtu.be/Edau_Dt8sZ8?si=B9CF6n_VRUFQ28hs",
                           );
                         }));
                       },
@@ -241,6 +225,8 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                           return const LearningDetail(
                             title: "Rektum & Anus",
                             content: rektumAnusText,
+                            videoUrl:
+                                "https://youtu.be/d61uxp8PjxU?si=2WfmqwGgG4BZRQq0",
                           );
                         }));
                       },
@@ -249,7 +235,7 @@ class _LearningPartTwoState extends State<LearningPartTwo> {
                 ))
               ],
             ),
-          )),
+          ),
         ),
       ),
     );

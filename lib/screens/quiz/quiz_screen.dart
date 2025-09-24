@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:quiz_app/data/question_data.dart';
 import 'package:quiz_app/model/question_model.dart';
 import 'package:quiz_app/screens/home_screen.dart';
+import 'package:quiz_app/screens/quiz/quiz_menu_screen.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -22,7 +23,8 @@ class _QuizScreenState extends State<QuizScreen>
   Timer? timer;
   late AnimationController _animationController;
   late Animation<double> _animation;
-  late List<QuestionModel> questions = defaultQuestions; // Menggunakan data langsung
+  late List<QuestionModel> questions =
+      defaultQuestions; // Menggunakan data langsung
   bool isLoading = false; // Tidak perlu loading karena data langsung tersedia
 
   final List<Color> optionColors = const [
@@ -43,7 +45,7 @@ class _QuizScreenState extends State<QuizScreen>
       ..addListener(() {
         setState(() {});
       });
-    
+
     // Langsung mulai timer karena data sudah tersedia
     if (questions.isNotEmpty) {
       startTimer();
@@ -52,7 +54,7 @@ class _QuizScreenState extends State<QuizScreen>
 
   void startTimer() {
     if (questions.isEmpty) return;
-    
+
     timer?.cancel();
     timeLeft = 30;
     _animationController.reset();
@@ -73,7 +75,7 @@ class _QuizScreenState extends State<QuizScreen>
 
   void checkAnswer(int selectedIndex) {
     if (questions.isEmpty) return;
-    
+
     timer?.cancel();
     _animationController.stop();
     setState(() {
@@ -134,24 +136,25 @@ class _QuizScreenState extends State<QuizScreen>
               const Text(
                 "Quiz Completed",
                 style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF2C3E50)),
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF2C3E50)),
               ),
               const SizedBox(height: 20),
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF6C63FF).withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(15)),
+                    color: const Color(0xFF6C63FF).withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(15)),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       "Score: $score/${questions.length}",
                       style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF6C63FF)),
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF6C63FF)),
                     ),
                   ],
                 ),
@@ -159,10 +162,11 @@ class _QuizScreenState extends State<QuizScreen>
               const SizedBox(height: 30),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6C63FF),
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30))),
+                    backgroundColor: const Color(0xFF6C63FF),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 40, vertical: 15),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30))),
                 onPressed: () {
                   Navigator.pop(context);
                   setState(() {
@@ -176,28 +180,31 @@ class _QuizScreenState extends State<QuizScreen>
                 child: const Text(
                   "Play Again",
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white),
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white),
                 ),
               ),
               const SizedBox(height: 20),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 2, 195, 8),
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30))),
+                    backgroundColor: const Color.fromARGB(255, 2, 195, 8),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 40, vertical: 15),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30))),
                 onPressed: () {
-                  Navigator.pushReplacement(context,
-                    MaterialPageRoute(builder: (context) => const HomeScreen()));
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const QuizMenuScreen()));
                 },
                 child: const Text(
-                  "Home",
+                  "Beranda",
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white),
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white),
                 ),
               ),
             ],
@@ -235,10 +242,10 @@ class _QuizScreenState extends State<QuizScreen>
       return Scaffold(
         body: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF6C63FF), Color(0xFF3F3D9D)])),
+              gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF6C63FF), Color(0xFF3F3D9D)])),
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -250,8 +257,10 @@ class _QuizScreenState extends State<QuizScreen>
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => const HomeScreen()));
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const HomeScreen()));
                   },
                   child: const Text("Return to Home"),
                 ),
@@ -265,10 +274,10 @@ class _QuizScreenState extends State<QuizScreen>
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF6C63FF), Color(0xFF3F3D9D)])),
+            gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF6C63FF), Color(0xFF3F3D9D)])),
         child: SafeArea(
           child: Column(
             children: [
@@ -280,7 +289,7 @@ class _QuizScreenState extends State<QuizScreen>
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                          horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.2),
                         borderRadius: BorderRadius.circular(20),
@@ -292,9 +301,9 @@ class _QuizScreenState extends State<QuizScreen>
                           Text(
                             "${currentQuestionIndex + 1}/${questions.length}",
                             style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold),
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold),
                           ),
                         ],
                       ),
@@ -306,22 +315,24 @@ class _QuizScreenState extends State<QuizScreen>
                           height: 60,
                           width: 60,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
-                            shape: BoxShape.circle),
+                              color: Colors.white.withOpacity(0.2),
+                              shape: BoxShape.circle),
                           child: CircularProgressIndicator(
                             value: _animation.value,
                             backgroundColor: Colors.white24,
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              timeLeft > 10 ? Colors.white : Colors.redAccent),
+                                timeLeft > 10
+                                    ? Colors.white
+                                    : Colors.redAccent),
                             strokeWidth: 5,
                           ),
                         ),
                         Text(
                           timeLeft.toString(),
                           style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold),
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -339,26 +350,26 @@ class _QuizScreenState extends State<QuizScreen>
                         width: double.infinity,
                         padding: const EdgeInsets.all(25),
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(25),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 20,
-                              offset: const Offset(0, 10))
-                          ]),
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(25),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: Colors.black.withOpacity(0.1),
+                                  blurRadius: 20,
+                                  offset: const Offset(0, 10))
+                            ]),
                         child: Column(
                           children: [
                             const Icon(Icons.lightbulb,
-                              color: Color(0xFF6C63FF), size: 40),
+                                color: Color(0xFF6C63FF), size: 40),
                             const SizedBox(height: 20),
                             Text(
                               questions[currentQuestionIndex].questionText,
                               style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                height: 1.5,
-                                color: Color(0xFF2C3E50)),
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  height: 1.5,
+                                  color: Color(0xFF2C3E50)),
                               textAlign: TextAlign.center,
                             ),
                           ],
@@ -374,58 +385,67 @@ class _QuizScreenState extends State<QuizScreen>
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 300),
                               child: InkWell(
-                                onTap: isAnswered ? null : () => checkAnswer(index),
+                                onTap: isAnswered
+                                    ? null
+                                    : () => checkAnswer(index),
                                 child: Container(
                                   padding: const EdgeInsets.all(20),
                                   decoration: BoxDecoration(
-                                    color: isAnswered
-                                        ? getButtonColor(index)
-                                        : Colors.white,
-                                    borderRadius: BorderRadius.circular(15),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: optionColors[index].withOpacity(0.3),
-                                        blurRadius: 10,
-                                        offset: const Offset(0, 5))
-                                    ]),
+                                      color: isAnswered
+                                          ? getButtonColor(index)
+                                          : Colors.white,
+                                      borderRadius: BorderRadius.circular(15),
+                                      boxShadow: [
+                                        BoxShadow(
+                                            color: optionColors[index]
+                                                .withOpacity(0.3),
+                                            blurRadius: 10,
+                                            offset: const Offset(0, 5))
+                                      ]),
                                   child: Row(
                                     children: [
                                       Container(
                                         width: 40,
                                         height: 40,
                                         decoration: BoxDecoration(
-                                          color: optionColors[index].withOpacity(0.1),
-                                          borderRadius: BorderRadius.circular(10)),
+                                            color: optionColors[index]
+                                                .withOpacity(0.1),
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
                                         child: Center(
                                           child: Text(
                                             String.fromCharCode(65 + index),
                                             style: TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.bold,
-                                              color: optionColors[index]),
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                                color: optionColors[index]),
                                           ),
                                         ),
                                       ),
                                       const SizedBox(width: 15),
                                       Expanded(
                                         child: Text(
-                                          questions[currentQuestionIndex].options[index],
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            color: isAnswered &&
-                                                getButtonColor(index) != Colors.white
-                                                ? Colors.white
-                                                : const Color(0xFF2C3E50))),
+                                            questions[currentQuestionIndex]
+                                                .options[index],
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                color: isAnswered &&
+                                                        getButtonColor(index) !=
+                                                            Colors.white
+                                                    ? Colors.white
+                                                    : const Color(0xFF2C3E50))),
                                       ),
                                       if (isAnswered) ...[
                                         const SizedBox(width: 10),
                                         Icon(
-                                          color: Colors.white,
-                                          getButtonColor(index) == Colors.green.shade400
-                                              ? Icons.check_circle
-                                              : getButtonColor(index) == Colors.redAccent
-                                                  ? Icons.cancel
-                                                  : null)
+                                            color: Colors.white,
+                                            getButtonColor(index) ==
+                                                    Colors.green.shade400
+                                                ? Icons.check_circle
+                                                : getButtonColor(index) ==
+                                                        Colors.redAccent
+                                                    ? Icons.cancel
+                                                    : null)
                                       ]
                                     ],
                                   ),
